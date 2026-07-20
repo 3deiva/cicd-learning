@@ -1,0 +1,17 @@
+name: CI
+
+# Runs on every Pull Request — this is your "gate": if the check fails, the PR is red.
+on:
+  pull_request:
+  workflow_dispatch:   # lets you also run it manually from the Actions tab
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run page checks (your rule)
+        run: node check.mjs

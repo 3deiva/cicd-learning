@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CI/CD Learning</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; display: grid; place-items: center; min-height: 100dvh; background: #0f172a; color: #e2e8f0; }
+    .card { background: #1e293b; padding: 2rem; border-radius: 12px; width: min(90vw, 360px); }
+    input, button { width: 100%; padding: .6rem; margin-top: .5rem; border-radius: 8px; border: 1px solid #334155; box-sizing: border-box; }
+    button { background: #38bdf8; color: #0f172a; font-weight: 600; border: 0; cursor: pointer; }
+    .hidden { display: none; }
+    h1 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <div id="login" class="card">
+    <h1>Login</h1>
+    <input id="user" placeholder="username" />
+    <input id="pass" type="password" placeholder="password" />
+    <button onclick="showDashboard()">Sign in</button>
+  </div>
+
+  <div id="dashboard" class="card hidden">
+    <h1>Dashboard</h1>
+    <p>Welcome &#128075; You are signed in.</p>
+    <button onclick="showLogin()">Sign out</button>
+  </div>
+
+  <script>
+    function showDashboard() {
+      document.getElementById('login').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+    }
+    function showLogin() {
+      document.getElementById('dashboard').classList.add('hidden');
+      document.getElementById('login').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
